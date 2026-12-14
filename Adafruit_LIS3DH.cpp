@@ -40,6 +40,7 @@
  */
 Adafruit_LIS3DH::Adafruit_LIS3DH(TwoWire *Wi)
     : _cs(-1), _mosi(-1), _miso(-1), _sck(-1), _sensorID(-1) {
+  SPIinterface = NULL;
   I2Cinterface = Wi;
 }
 
@@ -60,6 +61,7 @@ Adafruit_LIS3DH::Adafruit_LIS3DH(int8_t cspin, SPIClass *theSPI,
   _sck = -1;
   _sensorID = -1;
   SPIinterface = theSPI;
+  I2Cinterface = NULL;
   _frequency = frequency;
 }
 
@@ -83,6 +85,8 @@ Adafruit_LIS3DH::Adafruit_LIS3DH(int8_t cspin, int8_t mosipin, int8_t misopin,
   _miso = misopin;
   _sck = sckpin;
   _sensorID = -1;
+  SPIinterface = NULL;
+  I2Cinterface = NULL;
   _frequency = frequency;
 }
 
